@@ -503,56 +503,56 @@
     </div>
 
     <<div class="modal fade" id="eventModal" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold" id="eventModalTitle">Yeni Etkinlik Ekle</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <input type="hidden" id="eventId" />
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold small">Etkinlik Başlığı</label>
-                        <input id="eventTitle" class="form-control rounded-3" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold small">Kategori</label>
-                        <select id="eventCategoryId" class="form-select rounded-3"></select>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold small">Konum / Şehir</label>
-                        <input id="eventLocation" class="form-control rounded-3" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold small">Tarih ve Saat</label>
-                        <input id="eventDate" type="datetime-local" class="form-control rounded-3" required />
-                    </div>
-                    <div id="capacityCol" class="col-md-6">
-                        <label class="form-label fw-semibold small">Kontenjan (En az 1)</label>
-                        <input id="eventCapacity" type="number" class="form-control rounded-3" value="30" min="1" />
-                    </div>
-                    <div id="participantsFieldWrap" class="col-md-6 d-none">
-                        <label class="form-label fw-semibold small">Mevcut Katılımcı</label>
-                        <input id="eventParticipants" type="number" class="form-control rounded-3" value="0" min="0" />
-                    </div>
-                    <div id="imageUrlCol" class="col-md-6">
-                        <label class="form-label fw-semibold small">Görsel URL (Boşsa otomatik seçilir)</label>
-                        <input id="eventImageUrl" class="form-control rounded-3" placeholder="https://..." />
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label fw-semibold small">Açıklama</label>
-                        <textarea id="eventDescription" rows="3" class="form-control rounded-3" required></textarea>
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="eventModalTitle">Yeni Etkinlik Ekle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="eventId" />
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Etkinlik Başlığı</label>
+                            <input id="eventTitle" class="form-control rounded-3" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Kategori</label>
+                            <select id="eventCategoryId" class="form-select rounded-3"></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Konum / Şehir</label>
+                            <input id="eventLocation" class="form-control rounded-3" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Tarih ve Saat</label>
+                            <input id="eventDate" type="datetime-local" class="form-control rounded-3" required />
+                        </div>
+                        <div id="capacityCol" class="col-md-6">
+                            <label class="form-label fw-semibold small">Kontenjan (En az 1)</label>
+                            <input id="eventCapacity" type="number" class="form-control rounded-3" value="30" min="1" />
+                        </div>
+                        <div id="participantsFieldWrap" class="col-md-6 d-none">
+                            <label class="form-label fw-semibold small">Mevcut Katılımcı</label>
+                            <input id="eventParticipants" type="number" class="form-control rounded-3" value="0" min="0" />
+                        </div>
+                        <div id="imageUrlCol" class="col-md-6">
+                            <label class="form-label fw-semibold small">Görsel URL (Boşsa otomatik seçilir)</label>
+                            <input id="eventImageUrl" class="form-control rounded-3" placeholder="https://..." />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold small">Açıklama</label>
+                            <textarea id="eventDescription" rows="3" class="form-control rounded-3" required></textarea>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer border-0 pt-0">
-                <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">İptal</button>
-                <button type="button" class="btn btn-gradient px-4" onclick="saveEvent()">Kaydet</button>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">İptal</button>
+                    <button type="button" class="btn btn-gradient px-4" onclick="saveEvent()">Kaydet</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
         <div id="appToast" class="toast align-items-center text-bg-dark border-0 rounded-4 shadow" role="alert">
@@ -656,7 +656,7 @@
             categoriesCache = await res.json();
             const bar = document.getElementById("categoryBar");
             bar.innerHTML = `<button class="cat-pill ${selectedCategoryId === null ? "active" : ""}" onclick="selectCategory(null)">Tümü</button>
-                    <button class="cat-pill ${selectedCategoryId === "favorites" ? "active" : ""}" onclick="selectCategory('favorites')">Favorilerim (${favorites.length})</button>`;
+                        <button class="cat-pill ${selectedCategoryId === "favorites" ? "active" : ""}" onclick="selectCategory('favorites')">Favorilerim (${favorites.length})</button>`;
             categoriesCache.forEach(c => {
                 if (c.categoryName.toLowerCase() === "muzik") return "";
                 if (c.categoryName?.trim().toLowerCase() === "eglence") return;
@@ -671,17 +671,31 @@
             loadCategories();
             loadEvents();
         }
-
         async function loadEvents() {
-            const search = document.getElementById("searchInput").value.trim();
-            const params = new URLSearchParams();
-            if (typeof selectedCategoryId === "number") params.append("categoryId", selectedCategoryId);
-            if (search) params.append("search", search);
-            const res = await fetch("/api/Events" + (params.toString() ? "?" + params.toString() : ""));
-            eventsCache = await res.json();
-            updateStats();
-            renderCurrentView();
+            try {
+                const search = document.getElementById("searchInput")?.value.trim() || "";
+                const params = new URLSearchParams();
+                if (typeof selectedCategoryId === "number") params.append("categoryId", selectedCategoryId);
+                if (search) params.append("search", search);
+
+                const query = params.toString();
+                const res = await fetch("/api/Events" + (query ? "?" + query : ""));
+                if (!res.ok) throw new Error("Events HTTP " + res.status);
+
+                const raw = await res.json();
+                eventsCache = Array.isArray(raw)
+                    ? raw
+                    : (raw.data ?? raw.items ?? raw.events ?? []);
+
+                if (typeof updateStats === "function") updateStats();
+                if (typeof renderCurrentView === "function") renderCurrentView();
+            } catch (err) {
+                console.error("loadEvents hatası:", err);
+            }
         }
+
+        
+        
 
         function getFilteredSortedEvents() {
             let list = [...eventsCache];
@@ -715,30 +729,30 @@
                 const fallbackImg = getDefaultImage(ev.categoryName);
 
                 return `<div class="col-md-6 col-lg-3"><div class="card event-card h-100">
-                            <div class="card-img-wrapper" onclick="openDetailModal(${ev.eventId})">
-                                <img src="${ev.imageUrl || fallbackImg}" alt="${ev.title}" onerror="this.onerror=null;this.src='${fallbackImg}';" />
-                                <div class="card-actions" onclick="event.stopPropagation()">
-                                    <button class="action-btn ${isFav ? "text-danger" : "text-secondary"}" onclick="toggleFavorite(${ev.eventId}, event)" title="Favori"><i class="bi ${isFav ? "bi-heart-fill" : "bi-heart"}"></i></button>
-                                    <button class="action-btn text-primary" onclick="openEditEventModal(${ev.eventId})" title="Düzenle"><i class="bi bi-pencil-fill"></i></button>
-                                    <button class="action-btn text-danger" onclick="deleteEvent(${ev.eventId})" title="Sil"><i class="bi bi-trash-fill"></i></button>
-                                </div>
-                            </div>
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                    <h5 class="fw-bold mb-0" style="cursor:pointer" onclick="openDetailModal(${ev.eventId})">${ev.title}</h5>
-                                    <span class="small text-warning fw-bold flex-shrink-0">${r ? `★ ${r.avg}` : "★ Yeni"}</span>
-                                </div>
-                                <p class="text-muted small mb-2" style="cursor:pointer" onclick="openDetailModal(${ev.eventId})">${ev.description}</p>
-                                <div class="mt-auto small">
-                                    <div class="mb-1 text-truncate">${ev.location} • ${new Date(ev.eventDate).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" })}</div>
-                                    <div class="text-primary fw-semibold mb-2">${getCountdownText(ev.eventDate)} (${ev.currentParticipants}/${ev.capacity})</div>
-                                    <div class="d-flex gap-1">
-                                        <button class="btn ${isFull ? "btn-secondary" : "btn-gradient"} flex-grow-1" onclick="joinEvent(${ev.eventId})" ${isFull ? "disabled" : ""}>${hasT ? "Katıldın ✓" : (isFull ? "Dolu" : "Katıl")}</button>
-                                        ${hasT ? `<button class="btn btn-outline-success" onclick="openTicketsModal(${ev.eventId})" title="QR Bilet"><i class="bi bi-qr-code"></i></button><button class="btn btn-outline-danger" onclick="leaveEvent(${ev.eventId})" title="Vazgeç"><i class="bi bi-x-lg"></i></button>` : ""}
+                                <div class="card-img-wrapper" onclick="openDetailModal(${ev.eventId})">
+                                    <img src="${ev.imageUrl || fallbackImg}" alt="${ev.title}" onerror="this.onerror=null;this.src='${fallbackImg}';" />
+                                    <div class="card-actions" onclick="event.stopPropagation()">
+                                        <button class="action-btn ${isFav ? "text-danger" : "text-secondary"}" onclick="toggleFavorite(${ev.eventId}, event)" title="Favori"><i class="bi ${isFav ? "bi-heart-fill" : "bi-heart"}"></i></button>
+                                        <button class="action-btn text-primary" onclick="openEditEventModal(${ev.eventId})" title="Düzenle"><i class="bi bi-pencil-fill"></i></button>
+                                        <button class="action-btn text-danger" onclick="deleteEvent(${ev.eventId})" title="Sil"><i class="bi bi-trash-fill"></i></button>
                                     </div>
                                 </div>
-                            </div>
-                        </div></div>`;
+                                <div class="card-body d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                        <h5 class="fw-bold mb-0" style="cursor:pointer" onclick="openDetailModal(${ev.eventId})">${ev.title}</h5>
+                                        <span class="small text-warning fw-bold flex-shrink-0">${r ? `★ ${r.avg}` : "★ Yeni"}</span>
+                                    </div>
+                                    <p class="text-muted small mb-2" style="cursor:pointer" onclick="openDetailModal(${ev.eventId})">${ev.description}</p>
+                                    <div class="mt-auto small">
+                                        <div class="mb-1 text-truncate">${ev.location} • ${new Date(ev.eventDate).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" })}</div>
+                                        <div class="text-primary fw-semibold mb-2">${getCountdownText(ev.eventDate)} (${ev.currentParticipants}/${ev.capacity})</div>
+                                        <div class="d-flex gap-1">
+                                            <button class="btn ${isFull ? "btn-secondary" : "btn-gradient"} flex-grow-1" onclick="joinEvent(${ev.eventId})" ${isFull ? "disabled" : ""}>${hasT ? "Katıldın ✓" : (isFull ? "Dolu" : "Katıl")}</button>
+                                            ${hasT ? `<button class="btn btn-outline-success" onclick="openTicketsModal(${ev.eventId})" title="QR Bilet"><i class="bi bi-qr-code"></i></button><button class="btn btn-outline-danger" onclick="leaveEvent(${ev.eventId})" title="Vazgeç"><i class="bi bi-x-lg"></i></button>` : ""}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div></div>`;
             }).join("");
         }
 
@@ -858,108 +872,108 @@
                 showToast("Kategori eklendi!");
                 await loadCategories();
             }
-}
+        }
 
-function getDefaultFutureDateTime() {
-    const d = new Date(Date.now() + 2 * 86400000);
-    d.setHours(19, 0, 0, 0);
-    const pad = n => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
+        function getDefaultFutureDateTime() {
+            const d = new Date(Date.now() + 2 * 86400000);
+            d.setHours(19, 0, 0, 0);
+            const pad = n => String(n).padStart(2, "0");
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
 
-function openCreateEventModal() {
-    if (!categoriesCache.length) return showToast("Önce kategori ekle.");
-    document.getElementById("eventModalTitle").innerText = "Yeni Etkinlik Ekle";
-    document.getElementById("eventId").value = "";
-    document.getElementById("eventTitle").value = "";
-    document.getElementById("eventCategoryId").value = categoriesCache[0].categoryId;
-    document.getElementById("eventLocation").value = "";
-    document.getElementById("eventDate").value = getDefaultFutureDateTime();
-    document.getElementById("eventCapacity").value = 30;
-    document.getElementById("eventParticipants").value = 0;
-    document.getElementById("eventImageUrl").value = "";
-    document.getElementById("eventDescription").value = "";
+        function openCreateEventModal() {
+            if (!categoriesCache.length) return showToast("Önce kategori ekle.");
+            document.getElementById("eventModalTitle").innerText = "Yeni Etkinlik Ekle";
+            document.getElementById("eventId").value = "";
+            document.getElementById("eventTitle").value = "";
+            document.getElementById("eventCategoryId").value = categoriesCache[0].categoryId;
+            document.getElementById("eventLocation").value = "";
+            document.getElementById("eventDate").value = getDefaultFutureDateTime();
+            document.getElementById("eventCapacity").value = 30;
+            document.getElementById("eventParticipants").value = 0;
+            document.getElementById("eventImageUrl").value = "";
+            document.getElementById("eventDescription").value = "";
 
-    document.getElementById("participantsFieldWrap").classList.add("d-none");
-    document.getElementById("capacityCol").className = "col-md-6";
-    document.getElementById("imageUrlCol").className = "col-md-6";
+            document.getElementById("participantsFieldWrap").classList.add("d-none");
+            document.getElementById("capacityCol").className = "col-md-6";
+            document.getElementById("imageUrlCol").className = "col-md-6";
 
-    new bootstrap.Modal(document.getElementById("eventModal")).show();
-}
+            new bootstrap.Modal(document.getElementById("eventModal")).show();
+        }
 
-function openEditEventModal(id) {
-    const ev = eventsCache.find(x => x.eventId === id);
-    if (!ev) return;
-    document.getElementById("eventModalTitle").innerText = "Etkinliği Düzenle";
-    document.getElementById("eventId").value = ev.eventId;
-    document.getElementById("eventTitle").value = ev.title;
-    document.getElementById("eventCategoryId").value = ev.categoryId;
-    document.getElementById("eventLocation").value = ev.location;
-    document.getElementById("eventDate").value = ev.eventDate ? ev.eventDate.slice(0, 16) : "";
-    document.getElementById("eventCapacity").value = ev.capacity;
-    document.getElementById("eventParticipants").value = ev.currentParticipants;
-    document.getElementById("eventImageUrl").value = ev.imageUrl || "";
-    document.getElementById("eventDescription").value = ev.description;
+        function openEditEventModal(id) {
+            const ev = eventsCache.find(x => x.eventId === id);
+            if (!ev) return;
+            document.getElementById("eventModalTitle").innerText = "Etkinliği Düzenle";
+            document.getElementById("eventId").value = ev.eventId;
+            document.getElementById("eventTitle").value = ev.title;
+            document.getElementById("eventCategoryId").value = ev.categoryId;
+            document.getElementById("eventLocation").value = ev.location;
+            document.getElementById("eventDate").value = ev.eventDate ? ev.eventDate.slice(0, 16) : "";
+            document.getElementById("eventCapacity").value = ev.capacity;
+            document.getElementById("eventParticipants").value = ev.currentParticipants;
+            document.getElementById("eventImageUrl").value = ev.imageUrl || "";
+            document.getElementById("eventDescription").value = ev.description;
 
-    document.getElementById("participantsFieldWrap").classList.remove("d-none");
-    document.getElementById("capacityCol").className = "col-md-4";
-    document.getElementById("imageUrlCol").className = "col-md-4";
+            document.getElementById("participantsFieldWrap").classList.remove("d-none");
+            document.getElementById("capacityCol").className = "col-md-4";
+            document.getElementById("imageUrlCol").className = "col-md-4";
 
-    new bootstrap.Modal(document.getElementById("eventModal")).show();
-}
+            new bootstrap.Modal(document.getElementById("eventModal")).show();
+        }
 
-async function saveEvent() {
-    const id = document.getElementById("eventId").value;
-    const title = document.getElementById("eventTitle").value.trim();
-    const categoryId = Number(document.getElementById("eventCategoryId").value);
-    const location = document.getElementById("eventLocation").value.trim();
-    const eventDate = document.getElementById("eventDate").value;
-    const capacity = Number(document.getElementById("eventCapacity").value);
-    const participants = id ? Number(document.getElementById("eventParticipants").value) : 0;
-    const description = document.getElementById("eventDescription").value.trim();
+        async function saveEvent() {
+            const id = document.getElementById("eventId").value;
+            const title = document.getElementById("eventTitle").value.trim();
+            const categoryId = Number(document.getElementById("eventCategoryId").value);
+            const location = document.getElementById("eventLocation").value.trim();
+            const eventDate = document.getElementById("eventDate").value;
+            const capacity = Number(document.getElementById("eventCapacity").value);
+            const participants = id ? Number(document.getElementById("eventParticipants").value) : 0;
+            const description = document.getElementById("eventDescription").value.trim();
 
-    if (!title || !location || !eventDate || !description) {
-        return showToast("Başlık, konum, tarih ve açıklama zorunlu.");
-    }
-    if (!Number.isFinite(capacity) || capacity < 1) {
-        return showToast("Kontenjan en az 1 olmalı.");
-    }
-    if (participants < 0 || participants > capacity) {
-        return showToast("Katılımcı sayısı kontenjandan fazla olamaz.");
-    }
-    if (!id && new Date(eventDate) < new Date()) {
-        return showToast("Geçmiş bir tarih seçemezsin.");
-    }
+            if (!title || !location || !eventDate || !description) {
+                return showToast("Başlık, konum, tarih ve açıklama zorunlu.");
+            }
+            if (!Number.isFinite(capacity) || capacity < 1) {
+                return showToast("Kontenjan en az 1 olmalı.");
+            }
+            if (participants < 0 || participants > capacity) {
+                return showToast("Katılımcı sayısı kontenjandan fazla olamaz.");
+            }
+            if (!id && new Date(eventDate) < new Date()) {
+                return showToast("Geçmiş bir tarih seçemezsin.");
+            }
 
-    const catObj = categoriesCache.find(c => c.categoryId === categoryId);
-    const rawImg = document.getElementById("eventImageUrl").value.trim();
-    const imageUrl = rawImg || getDefaultImage(catObj?.categoryName);
+            const catObj = categoriesCache.find(c => c.categoryId === categoryId);
+            const rawImg = document.getElementById("eventImageUrl").value.trim();
+            const imageUrl = rawImg || getDefaultImage(catObj?.categoryName);
 
-    const payload = {
-        eventId: id ? Number(id) : 0,
-        title,
-        categoryId,
-        location,
-        eventDate,
-        capacity,
-        currentParticipants: participants,
-        imageUrl,
-        description
-    };
+            const payload = {
+                eventId: id ? Number(id) : 0,
+                title,
+                categoryId,
+                location,
+                eventDate,
+                capacity,
+                currentParticipants: participants,
+                imageUrl,
+                description
+            };
 
-    const res = await fetch(id ? `/api/Events/${id}` : "/api/Events", {
-        method: id ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-    });
+            const res = await fetch(id ? `/api/Events/${id}` : "/api/Events", {
+                method: id ? "PUT" : "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
 
-    if (res.ok) {
-        bootstrap.Modal.getInstance(document.getElementById("eventModal")).hide();
-        addNotification(id ? `Güncellendi: ${payload.title}` : `Yeni etkinlik: ${payload.title}`);
-        showToast("Kaydedildi!");
-        await loadEvents();
-    } else {
-        showToast("Kayıt sırasında hata oluştu.");
+            if (res.ok) {
+                bootstrap.Modal.getInstance(document.getElementById("eventModal")).hide();
+                addNotification(id ? `Güncellendi: ${payload.title}` : `Yeni etkinlik: ${payload.title}`);
+                showToast("Kaydedildi!");
+                await loadEvents();
+            } else {
+                showToast("Kayıt sırasında hata oluştu.");
             }
         }
 
@@ -1001,6 +1015,47 @@ async function saveEvent() {
         updateBadges();
         loadCategories();
         loadEvents();
+    </script>
+    <script>
+        async function syncBirAnStats() {
+            try {
+                const [eventsRes, categoriesRes] = await Promise.all([
+                    fetch("/api/Events"),
+                    fetch("/api/Categories")
+                ]);
+
+                if (eventsRes.ok) {
+                    const rawEvents = await eventsRes.json();
+                    const events = Array.isArray(rawEvents)
+                        ? rawEvents
+                        : (rawEvents.data ?? rawEvents.items ?? []);
+
+                    const totalEventEl = document.querySelector("[data-total-events]") ||
+                        Array.from(document.querySelectorAll("*")).find(el =>
+                            el.previousElementSibling?.textContent?.includes("Toplam Etkinlik")
+                        );
+                    if (totalEventEl) totalEventEl.textContent = events.length;
+                }
+
+                if (categoriesRes.ok) {
+                    const rawCategories = await categoriesRes.json();
+                    const categories = Array.isArray(rawCategories)
+                        ? rawCategories
+                        : (rawCategories.data ?? rawCategories.items ?? []);
+
+                    const totalCatEl = Array.from(document.querySelectorAll("*")).find(el =>
+                        el.previousElementSibling?.textContent?.includes("Kategori Sayısı")
+                    );
+                    if (totalCatEl) totalCatEl.textContent = categories.length;
+                }
+            } catch (err) {
+                console.error("Sayaç senkronizasyonu hatası:", err);
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(syncBirAnStats, 400);
+        });
     </script>
 </body>
 </html>
