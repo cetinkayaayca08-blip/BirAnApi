@@ -11,6 +11,7 @@ namespace BirAnApi.Controllers
     public class AuthController : ControllerBase
     {
         //Satır Eklendi 
+        //Veri Eklendi
         private readonly BirAnContext _context;
 
         public AuthController(BirAnContext context)
