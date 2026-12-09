@@ -1,0 +1,1006 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BirAn – Deneyim ve Etkinlik Organizasyon Platformu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #2dd4bf;
+            --accent: #fb7185;
+            --bg-body: #1e2430;
+            --bg-card: #28303f;
+            --text-main: #f1f5f9;
+            --text-muted: #cbd5e1;
+            --border-color: #3a4559;
+        }
+
+        body.dark-mode {
+            --primary: #0d9488;
+            --accent: #e11d48;
+            --bg-body: #eef2f6;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #d8e0ea;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: 0.25s;
+        }
+
+        .navbar-glass {
+            background: rgba(30, 36, 48, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        body.dark-mode .navbar-glass {
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .brand-logo {
+            font-weight: 800;
+            font-size: 1.45rem;
+            background: linear-gradient(135deg, #2dd4bf, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #263145 0%, #313d56 60%, #3b3355 100%);
+            color: #f8fafc;
+            border: 1px solid #435069;
+            border-radius: 26px;
+            padding: 2rem;
+        }
+
+        .search-box {
+            background: rgba(24, 30, 41, 0.75);
+            border: 1px solid #475569;
+            border-radius: 16px;
+            padding: 6px;
+        }
+
+            .search-box input {
+                background: transparent;
+                border: none;
+                color: #f8fafc;
+            }
+
+                .search-box input::placeholder {
+                    color: #cbd5e1;
+                }
+
+                .search-box input:focus {
+                    background: transparent;
+                    color: #f8fafc;
+                    box-shadow: none;
+                }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1rem;
+            height: 100%;
+        }
+
+        .cat-pill {
+            border-radius: 999px;
+            padding: 0.44rem 1rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+            .cat-pill:hover {
+                border-color: var(--primary);
+            }
+
+            .cat-pill.active {
+                background: linear-gradient(135deg, #14b8a6, #2dd4bf);
+                color: #0f172a;
+                border-color: transparent;
+            }
+
+        .event-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .event-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+            }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 112px;
+            overflow: hidden;
+            background: #334155;
+            cursor: pointer;
+        }
+
+            .card-img-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+        .category-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(30, 36, 48, 0.88);
+            color: #2dd4bf;
+            backdrop-filter: blur(8px);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        /* Kartların içinde kategori yazısı görünmesin */
+        .event-card .category-badge {
+            display: none !important;
+        }
+
+        .card-actions {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(30, 36, 48, 0.88);
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+        }
+
+        .event-card .card-body {
+            padding: 0.68rem 0.78rem !important;
+        }
+
+        .event-card h5,
+        .event-card .card-title {
+            font-size: 0.88rem !important;
+            margin-bottom: 0.25rem !important;
+            line-height: 1.25;
+        }
+
+        .event-card p {
+            font-size: 0.74rem !important;
+            line-height: 1.3 !important;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 0.45rem !important;
+        }
+
+        .event-card .btn {
+            padding: 0.25rem 0.52rem !important;
+            font-size: 0.74rem !important;
+            border-radius: 8px !important;
+        }
+
+        .btn-gradient,
+        .btn-primary {
+            background: linear-gradient(135deg, #14b8a6, #2dd4bf);
+            border: none;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+            .btn-gradient:hover,
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #0d9488, #14b8a6);
+                color: #ffffff;
+            }
+
+        .btn-outline-light,
+        .btn-outline-info,
+        .btn-outline-primary {
+            color: var(--text-main);
+            border-color: var(--border-color);
+            background: var(--bg-card);
+        }
+
+            .btn-outline-light:hover,
+            .btn-outline-info:hover,
+            .btn-outline-primary:hover {
+                background: var(--primary);
+                border-color: var(--primary);
+                color: #0f172a;
+            }
+
+        .modal-content {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-control,
+        .form-select {
+            background: var(--bg-body);
+            color: var(--text-main);
+            border-color: var(--border-color);
+            border-radius: 14px;
+        }
+
+            .form-control:focus,
+            .form-select:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 0.2rem rgba(45, 212, 191, 0.22);
+            }
+
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        .star-btn {
+            border: none;
+            background: transparent;
+            font-size: 1.25rem;
+            color: #fbbf24;
+            padding: 0 2px;
+        }
+
+        .ticket-box {
+            border: 2px dashed var(--primary);
+            border-radius: 16px;
+            padding: 1rem;
+        }
+
+        .row > div[class*="col-"] {
+            flex: 0 0 auto;
+            width: 25% !important;
+        }
+
+        @media (max-width: 992px) {
+            .row > div[class*="col-"] {
+                width: 50% !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .row > div[class*="col-"] {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark navbar-glass sticky-top py-3">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="/">
+                <i class="bi bi-stars text-warning fs-4"></i>
+                <span class="brand-logo">BirAn</span>
+            </a>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="openNotificationsModal()">
+                    <i class="bi bi-bell-fill me-1"></i> Bildirimler <span id="notifBadge" class="badge rounded-pill bg-danger">0</span>
+                </button>
+                <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="openTicketsModal()">
+                    <i class="bi bi-qr-code me-1"></i> Biletlerim (<span id="ticketCountBadge">0</span>)
+                </button>
+                <button class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="openOrganizerModal()">
+                    <i class="bi bi-kanban me-1"></i> Organizatör
+                </button>
+                <button id="themeToggleBtn" class="btn btn-sm btn-outline-light rounded-pill px-2" onclick="toggleDarkMode()">
+                    <i class="bi bi-moon-stars-fill"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#categoryModal">
+                    <i class="bi bi-folder-plus me-1"></i> Kategori
+                </button>
+                <button class="btn btn-sm btn-gradient rounded-pill px-3" onclick="openCreateEventModal()">
+                    <i class="bi bi-plus-lg me-1"></i> Etkinlik Ekle
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4 pb-5">
+        <div class="hero-section mb-4">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h1 class="fw-bold display-6 mb-2">Şehrindeki Yeni Deneyimleri Keşfet</h1>
+                    <p class="text-white-50 mb-4">QR bilet al, puan ve yorum bırak, takvimde gör ve organizatör panelinden yönet.</p>
+                    <div class="search-box d-flex align-items-center gap-2" style="max-width: 480px;">
+                        <i class="bi bi-search text-white-50 ms-2"></i>
+                        <input id="searchInput" class="form-control form-control-sm" placeholder="Etkinlik adı veya şehir ara..." onkeydown="if(event.key==='Enter') loadEvents()" />
+                        <button class="btn btn-light btn-sm fw-semibold rounded-3 px-3" onclick="loadEvents()">Ara</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="d-inline-block text-start bg-white bg-opacity-10 rounded-4 p-3">
+                        <div class="small text-white-50">En Popüler Etkinlik</div>
+                        <div id="topEventName" class="fw-bold fs-6 mt-1">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3"><div class="stat-card"><div class="small text-muted">Toplam Etkinlik</div><div id="statTotalEvents" class="fs-3 fw-bold mt-1">0</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-card"><div class="small text-muted">Kategori Sayısı</div><div id="statTotalCategories" class="fs-3 fw-bold text-primary mt-1">0</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-card"><div class="small text-muted">Toplam Katılımcı</div><div id="statTotalParticipants" class="fs-3 fw-bold text-success mt-1">0</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-card"><div class="small text-muted">Ortalama Puan</div><div id="statAvgRating" class="fs-3 fw-bold text-warning mt-1">-</div></div></div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div id="categoryBar" class="d-flex flex-wrap gap-2"></div>
+            <div class="d-flex align-items-center flex-wrap gap-2">
+                <div class="btn-group btn-group-sm">
+                    <button id="viewCardsBtn" class="btn btn-primary rounded-start-pill px-3" onclick="setViewMode('cards')">Kartlar</button>
+                    <button id="viewCalendarBtn" class="btn btn-outline-primary rounded-end-pill px-3" onclick="setViewMode('calendar')">Takvim</button>
+                </div>
+                <div class="form-check form-switch m-0 ms-1">
+                    <input class="form-check-input" type="checkbox" id="onlyAvailableSwitch" onchange="renderCurrentView()" />
+                    <label class="form-check-label small fw-semibold" for="onlyAvailableSwitch">Müsait olanlar</label>
+                </div>
+                <select id="sortSelect" class="form-select form-select-sm rounded-pill px-3" style="width: auto;" onchange="renderCurrentView()">
+                    <option value="dateAsc">Tarih: Yaklaşanlar</option>
+                    <option value="newest">En Yeni Eklenen</option>
+                    <option value="spotsAsc">En Az Kalan Kontenjan</option>
+                    <option value="ratingDesc">En Yüksek Puan</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="eventsGrid" class="row g-3"></div>
+        <div id="calendarView" class="d-none"></div>
+    </div>
+
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content overflow-hidden">
+                <div style="height: 230px; position: relative;">
+                    <img id="detailImg" src="" style="width:100%;height:100%;object-fit:cover;" alt="" />
+                    <button type="button" class="btn-close bg-white p-2 rounded-circle position-absolute top-0 end-0 m-3 shadow" data-bs-dismiss="modal"></button>
+                    <span id="detailCategory" class="category-badge"></span>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                        <div>
+                            <h3 id="detailTitle" class="fw-bold mb-1"></h3>
+                            <div id="detailRatingSummary" class="small text-warning fw-semibold"></div>
+                        </div>
+                        <span id="detailCountdown" class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2"></span>
+                    </div>
+                    <p id="detailDescription" class="text-muted my-3"></p>
+                    <div class="row g-3 small mb-4">
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 border">
+                                <div class="text-muted">Konum</div>
+                                <div class="fw-bold mt-1">
+                                    <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+                                    <span id="detailLocation"></span>
+                                    <a id="detailMapLink" href="#" target="_blank" class="ms-2 text-decoration-none small">Haritada Gör</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 border">
+                                <div class="text-muted">Tarih & Saat</div>
+                                <div class="fw-bold mt-1"><i class="bi bi-calendar-event-fill text-primary me-1"></i><span id="detailDate"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center pb-3 mb-4 border-bottom">
+                        <div class="d-flex flex-wrap gap-2">
+                            <button id="detailCalendarBtn" class="btn btn-outline-primary btn-sm rounded-pill px-3">.ics İndir</button>
+                            <button id="detailShareBtn" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Kopyala</button>
+                            <button id="detailTicketBtn" class="btn btn-outline-success btn-sm rounded-pill px-3 d-none">QR Bileti Gör</button>
+                        </div>
+                        <div id="detailParticipantBadge" class="fw-bold small"></div>
+                    </div>
+                    <h6 class="fw-bold mb-2">Yorumlar ve Puanlama</h6>
+                    <div class="p-3 rounded-3 border mb-3">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="small fw-semibold">Puanın:</span>
+                            <div id="starPicker">
+                                <button type="button" class="star-btn" data-val="1" onclick="setRating(1)">★</button>
+                                <button type="button" class="star-btn" data-val="2" onclick="setRating(2)">★</button>
+                                <button type="button" class="star-btn" data-val="3" onclick="setRating(3)">★</button>
+                                <button type="button" class="star-btn" data-val="4" onclick="setRating(4)">★</button>
+                                <button type="button" class="star-btn" data-val="5" onclick="setRating(5)">★</button>
+                            </div>
+                            <span id="selectedRatingText" class="small text-muted">(5/5)</span>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-md-4"><input id="reviewAuthor" class="form-control form-control-sm rounded-3" placeholder="Adın" /></div>
+                            <div class="col-md-6"><input id="reviewComment" class="form-control form-control-sm rounded-3" placeholder="Yorum yaz..." /></div>
+                            <div class="col-md-2 d-grid"><button id="addReviewBtn" class="btn btn-sm btn-gradient">Gönder</button></div>
+                        </div>
+                    </div>
+                    <div id="reviewsList" class="d-flex flex-column gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ticketsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0"><h5 class="modal-title fw-bold">Etkinlik Biletlerim</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div id="ticketsModalBody" class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="notificationsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="modal-title fw-bold m-0">Bildirimler</h5>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="clearNotifications()">Temizle</button>
+                </div>
+                <div id="notificationsBody" class="modal-body d-flex flex-column gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="organizerModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0"><h5 class="modal-title fw-bold">Organizatör Yönetim Paneli</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead><tr><th>Etkinlik</th><th>Kategori</th><th>Tarih</th><th>Katılım</th><th>Doluluk</th><th class="text-end">İşlemler</th></tr></thead>
+                            <tbody id="organizerTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="categoryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Yeni Kategori Ekle</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3"><label class="form-label fw-semibold small">Kategori Adı</label><input id="catName" class="form-control rounded-3" placeholder="Örn: Sanat, Doğa, Müzik" /></div>
+                    <div class="mb-2"><label class="form-label fw-semibold small">İkon Sınıfı</label><input id="catIcon" class="form-control rounded-3" placeholder="Örn: bi-palette, bi-tree" /></div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">İptal</button>
+                    <button type="button" class="btn btn-gradient px-4" onclick="createCategory()">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <<div class="modal fade" id="eventModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="eventModalTitle">Yeni Etkinlik Ekle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="eventId" />
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Etkinlik Başlığı</label>
+                        <input id="eventTitle" class="form-control rounded-3" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Kategori</label>
+                        <select id="eventCategoryId" class="form-select rounded-3"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Konum / Şehir</label>
+                        <input id="eventLocation" class="form-control rounded-3" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Tarih ve Saat</label>
+                        <input id="eventDate" type="datetime-local" class="form-control rounded-3" required />
+                    </div>
+                    <div id="capacityCol" class="col-md-6">
+                        <label class="form-label fw-semibold small">Kontenjan (En az 1)</label>
+                        <input id="eventCapacity" type="number" class="form-control rounded-3" value="30" min="1" />
+                    </div>
+                    <div id="participantsFieldWrap" class="col-md-6 d-none">
+                        <label class="form-label fw-semibold small">Mevcut Katılımcı</label>
+                        <input id="eventParticipants" type="number" class="form-control rounded-3" value="0" min="0" />
+                    </div>
+                    <div id="imageUrlCol" class="col-md-6">
+                        <label class="form-label fw-semibold small">Görsel URL (Boşsa otomatik seçilir)</label>
+                        <input id="eventImageUrl" class="form-control rounded-3" placeholder="https://..." />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small">Açıklama</label>
+                        <textarea id="eventDescription" rows="3" class="form-control rounded-3" required></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-gradient px-4" onclick="saveEvent()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast align-items-center text-bg-dark border-0 rounded-4 shadow" role="alert">
+            <div class="d-flex">
+                <div id="toastMessage" class="toast-body fw-medium"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedCategoryId = null, viewMode = "cards", categoriesCache = [], eventsCache = [], currentRating = 5;
+        let favorites = JSON.parse(localStorage.getItem("biran_favorites") || "[]");
+        let tickets = JSON.parse(localStorage.getItem("biran_tickets") || "{}");
+        let reviewsStore = JSON.parse(localStorage.getItem("biran_reviews") || "{}");
+        let notifications = JSON.parse(localStorage.getItem("biran_notifications") || "[]");
+
+        function saveLocalState() {
+            localStorage.setItem("biran_favorites", JSON.stringify(favorites));
+            localStorage.setItem("biran_tickets", JSON.stringify(tickets));
+            localStorage.setItem("biran_reviews", JSON.stringify(reviewsStore));
+            localStorage.setItem("biran_notifications", JSON.stringify(notifications));
+            updateBadges();
+        }
+
+        function addNotification(text) {
+            notifications.unshift({ text, time: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) });
+            notifications = notifications.slice(0, 20);
+            saveLocalState();
+        }
+
+        function updateBadges() {
+            document.getElementById("ticketCountBadge").innerText = Object.keys(tickets).length;
+            document.getElementById("notifBadge").innerText = notifications.length;
+        }
+
+        function showToast(msg) {
+            document.getElementById("toastMessage").innerText = msg;
+            new bootstrap.Toast(document.getElementById("appToast"), { delay: 2500 }).show();
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            localStorage.setItem("biran_dark", isDark ? "1" : "0");
+            document.getElementById("themeToggleBtn").innerHTML = isDark ? '<i class="bi bi-sun-fill text-warning"></i>' : '<i class="bi bi-moon-stars-fill"></i>';
+        }
+        if (localStorage.getItem("biran_dark") === "1") toggleDarkMode();
+
+        function getDefaultImage(cat) {
+            const n = (cat || "").toLowerCase();
+            if (n.includes("müzik") || n.includes("muzik")) return "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80";
+            if (n.includes("doğa") || n.includes("doga") || n.includes("kamp")) return "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=800&q=80";
+            if (n.includes("sanat") || n.includes("atölye")) return "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=800&q=80";
+            return "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80";
+        }
+
+        function getCountdownText(dateStr) {
+            const diff = new Date(dateStr) - new Date();
+            if (diff <= 0) return "Etkinlik Tamamlandı";
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff / 3600000) % 24);
+            return days > 0 ? `${days} gün ${hours} saat kaldı` : `${hours} saat kaldı`;
+        }
+
+        function getEventAvgRating(id) {
+            const list = reviewsStore[id] || [];
+            if (!list.length) return null;
+            return { avg: (list.reduce((a, b) => a + b.rating, 0) / list.length).toFixed(1), count: list.length };
+        }
+
+        function updateStats() {
+            document.getElementById("statTotalEvents").innerText = eventsCache.length;
+            document.getElementById("statTotalCategories").innerText = categoriesCache.length;
+            document.getElementById("statTotalParticipants").innerText = eventsCache.reduce((s, e) => s + e.currentParticipants, 0);
+            const all = Object.values(reviewsStore).flat();
+            document.getElementById("statAvgRating").innerText = all.length ? `${(all.reduce((s, r) => s + r.rating, 0) / all.length).toFixed(1)} ★` : "-";
+            const top = [...eventsCache].sort((a, b) => b.currentParticipants - a.currentParticipants)[0];
+            document.getElementById("topEventName").innerText = top ? `${top.title} (${top.currentParticipants} kişi)` : "Henüz etkinlik yok";
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            document.getElementById("viewCardsBtn").className = mode === "cards" ? "btn btn-sm btn-primary rounded-start-pill px-3" : "btn btn-sm btn-outline-primary rounded-start-pill px-3";
+            document.getElementById("viewCalendarBtn").className = mode === "calendar" ? "btn btn-sm btn-primary rounded-end-pill px-3" : "btn btn-sm btn-outline-primary rounded-end-pill px-3";
+            document.getElementById("eventsGrid").classList.toggle("d-none", mode !== "cards");
+            document.getElementById("calendarView").classList.toggle("d-none", mode !== "calendar");
+            renderCurrentView();
+        }
+
+        function toggleFavorite(id, e) {
+            if (e) e.stopPropagation();
+            favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
+            addNotification(favorites.includes(id) ? "Etkinlik favorilere eklendi." : "Etkinlik favorilerden çıkarıldı.");
+            saveLocalState();
+            loadCategories();
+            renderCurrentView();
+        }
+
+        async function loadCategories() {
+            const res = await fetch("/api/Categories");
+            categoriesCache = await res.json();
+            const bar = document.getElementById("categoryBar");
+            bar.innerHTML = `<button class="cat-pill ${selectedCategoryId === null ? "active" : ""}" onclick="selectCategory(null)">Tümü</button>
+                    <button class="cat-pill ${selectedCategoryId === "favorites" ? "active" : ""}" onclick="selectCategory('favorites')">Favorilerim (${favorites.length})</button>`;
+            categoriesCache.forEach(c => {
+                if (c.categoryName.toLowerCase() === "muzik") return "";
+                if (c.categoryName?.trim().toLowerCase() === "eglence") return;
+                bar.innerHTML += `<button class="cat-pill ${selectedCategoryId === c.categoryId ? "active" : ""}" onclick="selectCategory(${c.categoryId})">${c.categoryName}</button>`;
+            });
+            document.getElementById("eventCategoryId").innerHTML = categoriesCache.map(c => `<option value="${c.categoryId}">${c.categoryName}</option>`).join("");
+            updateStats();
+        }
+
+        function selectCategory(id) {
+            selectedCategoryId = id;
+            loadCategories();
+            loadEvents();
+        }
+
+        async function loadEvents() {
+            const search = document.getElementById("searchInput").value.trim();
+            const params = new URLSearchParams();
+            if (typeof selectedCategoryId === "number") params.append("categoryId", selectedCategoryId);
+            if (search) params.append("search", search);
+            const res = await fetch("/api/Events" + (params.toString() ? "?" + params.toString() : ""));
+            eventsCache = await res.json();
+            updateStats();
+            renderCurrentView();
+        }
+
+        function getFilteredSortedEvents() {
+            let list = [...eventsCache];
+            if (selectedCategoryId === "favorites") list = list.filter(ev => favorites.includes(ev.eventId));
+            if (document.getElementById("onlyAvailableSwitch").checked) list = list.filter(ev => ev.currentParticipants < ev.capacity);
+            const s = document.getElementById("sortSelect").value;
+            if (s === "dateAsc") list.sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate));
+            else if (s === "newest") list.sort((a, b) => b.eventId - a.eventId);
+            else if (s === "spotsAsc") list.sort((a, b) => (a.capacity - a.currentParticipants) - (b.capacity - b.currentParticipants));
+            else if (s === "ratingDesc") list.sort((a, b) => Number(getEventAvgRating(b.eventId)?.avg || 0) - Number(getEventAvgRating(a.eventId)?.avg || 0));
+            return list;
+        }
+
+        function renderCurrentView() {
+            const list = getFilteredSortedEvents();
+            viewMode === "cards" ? renderCards(list) : renderCalendarView(list);
+        }
+
+        function renderCards(list) {
+            const grid = document.getElementById("eventsGrid");
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-12"><div class="event-card p-5 text-center"><h5>Uygun etkinlik bulunamadı</h5></div></div>`;
+                return;
+            }
+            grid.innerHTML = list.map(ev => {
+                const rem = ev.capacity - ev.currentParticipants;
+                const isFull = rem <= 0;
+                const isFav = favorites.includes(ev.eventId);
+                const hasT = Boolean(tickets[ev.eventId]);
+                const r = getEventAvgRating(ev.eventId);
+                const fallbackImg = getDefaultImage(ev.categoryName);
+
+                return `<div class="col-md-6 col-lg-3"><div class="card event-card h-100">
+                            <div class="card-img-wrapper" onclick="openDetailModal(${ev.eventId})">
+                                <img src="${ev.imageUrl || fallbackImg}" alt="${ev.title}" onerror="this.onerror=null;this.src='${fallbackImg}';" />
+                                <div class="card-actions" onclick="event.stopPropagation()">
+                                    <button class="action-btn ${isFav ? "text-danger" : "text-secondary"}" onclick="toggleFavorite(${ev.eventId}, event)" title="Favori"><i class="bi ${isFav ? "bi-heart-fill" : "bi-heart"}"></i></button>
+                                    <button class="action-btn text-primary" onclick="openEditEventModal(${ev.eventId})" title="Düzenle"><i class="bi bi-pencil-fill"></i></button>
+                                    <button class="action-btn text-danger" onclick="deleteEvent(${ev.eventId})" title="Sil"><i class="bi bi-trash-fill"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                    <h5 class="fw-bold mb-0" style="cursor:pointer" onclick="openDetailModal(${ev.eventId})">${ev.title}</h5>
+                                    <span class="small text-warning fw-bold flex-shrink-0">${r ? `★ ${r.avg}` : "★ Yeni"}</span>
+                                </div>
+                                <p class="text-muted small mb-2" style="cursor:pointer" onclick="openDetailModal(${ev.eventId})">${ev.description}</p>
+                                <div class="mt-auto small">
+                                    <div class="mb-1 text-truncate">${ev.location} • ${new Date(ev.eventDate).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" })}</div>
+                                    <div class="text-primary fw-semibold mb-2">${getCountdownText(ev.eventDate)} (${ev.currentParticipants}/${ev.capacity})</div>
+                                    <div class="d-flex gap-1">
+                                        <button class="btn ${isFull ? "btn-secondary" : "btn-gradient"} flex-grow-1" onclick="joinEvent(${ev.eventId})" ${isFull ? "disabled" : ""}>${hasT ? "Katıldın ✓" : (isFull ? "Dolu" : "Katıl")}</button>
+                                        ${hasT ? `<button class="btn btn-outline-success" onclick="openTicketsModal(${ev.eventId})" title="QR Bilet"><i class="bi bi-qr-code"></i></button><button class="btn btn-outline-danger" onclick="leaveEvent(${ev.eventId})" title="Vazgeç"><i class="bi bi-x-lg"></i></button>` : ""}
+                                    </div>
+                                </div>
+                            </div>
+                        </div></div>`;
+            }).join("");
+        }
+
+        function renderCalendarView(list) {
+            const box = document.getElementById("calendarView");
+            if (!list.length) {
+                box.innerHTML = `<div class="event-card p-5 text-center text-muted">Takvimde etkinlik yok.</div>`;
+                return;
+            }
+            const grouped = {};
+            list.forEach(ev => {
+                const k = new Date(ev.eventDate).toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+                (grouped[k] = grouped[k] || []).push(ev);
+            });
+            box.innerHTML = Object.entries(grouped).map(([day, items]) => `<div class="event-card p-4 mb-3"><h5 class="fw-bold text-primary mb-3">${day}</h5>${items.map(ev => `<div class="d-flex justify-content-between align-items-center p-3 rounded-3 border mb-2"><div><span class="badge bg-secondary me-2">${new Date(ev.eventDate).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}</span><strong style="cursor:pointer" onclick="openDetailModal(${ev.eventId})">${ev.title}</strong><span class="text-muted small ms-2">${ev.location}</span></div><button class="btn btn-sm btn-outline-primary rounded-pill" onclick="openDetailModal(${ev.eventId})">Detay</button></div>`).join("")}</div>`).join("");
+        }
+        function setRating(v) {
+            currentRating = v;
+            document.getElementById("selectedRatingText").innerText = `(${v}/5)`;
+            document.querySelectorAll("#starPicker .star-btn").forEach(b => b.style.opacity = Number(b.dataset.val) <= v ? "1" : "0.35");
+        }
+
+        function openDetailModal(id) {
+            const ev = eventsCache.find(x => x.eventId === id);
+            if (!ev) return;
+            const fallbackImg = getDefaultImage(ev.categoryName);
+            document.getElementById("detailImg").src = ev.imageUrl || fallbackImg;
+            document.getElementById("detailImg").onerror = () => { document.getElementById("detailImg").src = fallbackImg; };
+            document.getElementById("detailCategory").innerText = ev.categoryName;
+            document.getElementById("detailTitle").innerText = ev.title;
+            document.getElementById("detailCountdown").innerText = getCountdownText(ev.eventDate);
+            document.getElementById("detailDescription").innerText = ev.description;
+            document.getElementById("detailLocation").innerText = ev.location;
+            document.getElementById("detailMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.location)}`;
+            document.getElementById("detailDate").innerText = new Date(ev.eventDate).toLocaleString("tr-TR", { dateStyle: "full", timeStyle: "short" });
+            document.getElementById("detailParticipantBadge").innerText = `Katılımcı: ${ev.currentParticipants}/${ev.capacity}`;
+            const r = getEventAvgRating(id);
+            document.getElementById("detailRatingSummary").innerText = r ? `★ ${r.avg} (${r.count} yorum)` : "Henüz puan verilmemiş";
+            const tBtn = document.getElementById("detailTicketBtn");
+            tickets[id] ? (tBtn.classList.remove("d-none"), tBtn.onclick = () => openTicketsModal(id)) : tBtn.classList.add("d-none");
+            document.getElementById("detailCalendarBtn").onclick = () => downloadIcs(ev);
+            document.getElementById("detailShareBtn").onclick = () => { navigator.clipboard.writeText(`${ev.title} | ${ev.location}`); showToast("Kopyalandı!"); };
+            setRating(5);
+            document.getElementById("reviewComment").value = "";
+            document.getElementById("addReviewBtn").onclick = () => {
+                const comment = document.getElementById("reviewComment").value.trim();
+                if (!comment) return showToast("Yorum yaz.");
+                const author = document.getElementById("reviewAuthor").value.trim() || "Katılımcı";
+                (reviewsStore[id] = reviewsStore[id] || []).unshift({ author, rating: currentRating, comment, date: new Date().toLocaleDateString("tr-TR") });
+                addNotification(`"${ev.title}" etkinliğine ${currentRating}★ yorum yapıldı.`);
+                saveLocalState();
+                renderReviews(id);
+                renderCurrentView();
+                updateStats();
+                document.getElementById("reviewComment").value = "";
+                showToast("Yorum kaydedildi!");
+            };
+            renderReviews(id);
+            new bootstrap.Modal(document.getElementById("detailModal")).show();
+        }
+
+        function renderReviews(id) {
+            const list = reviewsStore[id] || [], el = document.getElementById("reviewsList");
+            el.innerHTML = list.length ? list.map(x => `<div class="p-3 rounded-3 border small"><div class="d-flex justify-content-between"><strong>${x.author}</strong><span class="text-warning fw-bold">${"★".repeat(x.rating)} <span class="text-muted fw-normal">${x.date}</span></span></div><div class="mt-1">${x.comment}</div></div>`).join("") : `<div class="text-muted small">İlk yorumu sen bırak!</div>`;
+        }
+
+        function openTicketsModal(hl = null) {
+            const body = document.getElementById("ticketsModalBody"), entries = Object.entries(tickets);
+            body.innerHTML = entries.length ? entries.map(([k, t]) => {
+                const id = Number(k), ev = eventsCache.find(x => x.eventId === id), title = ev ? ev.title : `Etkinlik #${id}`;
+                const qr = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${encodeURIComponent(t.code + "|" + title)}`;
+                return `<div class="ticket-box ${hl === id ? "border-success" : ""} mb-3 d-flex justify-content-between align-items-center gap-3"><div><span class="badge bg-primary mb-1">BİLET</span><h6 class="fw-bold mb-1">${title}</h6><div class="small text-muted">Kod: <code>${t.code}</code></div></div><img src="${qr}" width="90" height="90" class="rounded-3 bg-white p-1" alt="QR" /></div>`;
+            }).join("") : `<div class="text-center text-muted py-4">Henüz biletin yok.</div>`;
+            new bootstrap.Modal(document.getElementById("ticketsModal")).show();
+        }
+
+        function openNotificationsModal() {
+            const body = document.getElementById("notificationsBody");
+            body.innerHTML = notifications.length ? notifications.map(n => `<div class="p-3 rounded-3 border d-flex justify-content-between small"><span>${n.text}</span><span class="text-muted">${n.time}</span></div>`).join("") : `<div class="text-center text-muted py-4">Bildirim yok.</div>`;
+            new bootstrap.Modal(document.getElementById("notificationsModal")).show();
+        }
+
+        function clearNotifications() {
+            notifications = [];
+            saveLocalState();
+            openNotificationsModal();
+        }
+
+        function openOrganizerModal() {
+            const tb = document.getElementById("organizerTableBody");
+            tb.innerHTML = eventsCache.length ? eventsCache.map(ev => {
+                const pct = Math.min(100, Math.round((ev.currentParticipants / ev.capacity) * 100));
+                return `<tr><td class="fw-bold">${ev.title}</td><td>${ev.categoryName}</td><td class="small">${new Date(ev.eventDate).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" })}</td><td>${ev.currentParticipants}/${ev.capacity}</td><td style="width:140px"><div class="progress" style="height:7px"><div class="progress-bar bg-primary" style="width:${pct}%"></div></div><small>%${pct}</small></td><td class="text-end"><button class="btn btn-sm btn-outline-primary me-1" onclick="bootstrap.Modal.getInstance(document.getElementById('organizerModal')).hide();openEditEventModal(${ev.eventId})">Düzenle</button><button class="btn btn-sm btn-outline-danger" onclick="deleteEvent(${ev.eventId})"><i class="bi bi-trash"></i></button></td></tr>`;
+            }).join("") : `<tr><td colspan="6" class="text-center text-muted py-4">Etkinlik yok.</td></tr>`;
+            new bootstrap.Modal(document.getElementById("organizerModal")).show();
+        }
+
+        function downloadIcs(ev) {
+            const s = new Date(ev.eventDate), e = new Date(s.getTime() + 7200000), fmt = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+            const blob = new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", `SUMMARY:${ev.title}`, `LOCATION:${ev.location}`, `DTSTART:${fmt(s)}`, `DTEND:${fmt(e)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n")], { type: "text/calendar" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "etkinlik.ics";
+            a.click();
+            showToast(".ics indirildi!");
+        }
+
+        async function createCategory() {
+            const categoryName = document.getElementById("catName").value.trim(), iconClass = document.getElementById("catIcon").value.trim() || "bi-tag";
+            if (!categoryName) return showToast("Kategori adı gir.");
+            const res = await fetch("/api/Categories", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ categoryName, iconClass }) });
+            if (res.ok) {
+                document.getElementById("catName").value = "";
+                document.getElementById("catIcon").value = "";
+                bootstrap.Modal.getInstance(document.getElementById("categoryModal")).hide();
+                addNotification(`Yeni kategori: ${categoryName}`);
+                showToast("Kategori eklendi!");
+                await loadCategories();
+            }
+}
+
+function getDefaultFutureDateTime() {
+    const d = new Date(Date.now() + 2 * 86400000);
+    d.setHours(19, 0, 0, 0);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function openCreateEventModal() {
+    if (!categoriesCache.length) return showToast("Önce kategori ekle.");
+    document.getElementById("eventModalTitle").innerText = "Yeni Etkinlik Ekle";
+    document.getElementById("eventId").value = "";
+    document.getElementById("eventTitle").value = "";
+    document.getElementById("eventCategoryId").value = categoriesCache[0].categoryId;
+    document.getElementById("eventLocation").value = "";
+    document.getElementById("eventDate").value = getDefaultFutureDateTime();
+    document.getElementById("eventCapacity").value = 30;
+    document.getElementById("eventParticipants").value = 0;
+    document.getElementById("eventImageUrl").value = "";
+    document.getElementById("eventDescription").value = "";
+
+    document.getElementById("participantsFieldWrap").classList.add("d-none");
+    document.getElementById("capacityCol").className = "col-md-6";
+    document.getElementById("imageUrlCol").className = "col-md-6";
+
+    new bootstrap.Modal(document.getElementById("eventModal")).show();
+}
+
+function openEditEventModal(id) {
+    const ev = eventsCache.find(x => x.eventId === id);
+    if (!ev) return;
+    document.getElementById("eventModalTitle").innerText = "Etkinliği Düzenle";
+    document.getElementById("eventId").value = ev.eventId;
+    document.getElementById("eventTitle").value = ev.title;
+    document.getElementById("eventCategoryId").value = ev.categoryId;
+    document.getElementById("eventLocation").value = ev.location;
+    document.getElementById("eventDate").value = ev.eventDate ? ev.eventDate.slice(0, 16) : "";
+    document.getElementById("eventCapacity").value = ev.capacity;
+    document.getElementById("eventParticipants").value = ev.currentParticipants;
+    document.getElementById("eventImageUrl").value = ev.imageUrl || "";
+    document.getElementById("eventDescription").value = ev.description;
+
+    document.getElementById("participantsFieldWrap").classList.remove("d-none");
+    document.getElementById("capacityCol").className = "col-md-4";
+    document.getElementById("imageUrlCol").className = "col-md-4";
+
+    new bootstrap.Modal(document.getElementById("eventModal")).show();
+}
+
+async function saveEvent() {
+    const id = document.getElementById("eventId").value;
+    const title = document.getElementById("eventTitle").value.trim();
+    const categoryId = Number(document.getElementById("eventCategoryId").value);
+    const location = document.getElementById("eventLocation").value.trim();
+    const eventDate = document.getElementById("eventDate").value;
+    const capacity = Number(document.getElementById("eventCapacity").value);
+    const participants = id ? Number(document.getElementById("eventParticipants").value) : 0;
+    const description = document.getElementById("eventDescription").value.trim();
+
+    if (!title || !location || !eventDate || !description) {
+        return showToast("Başlık, konum, tarih ve açıklama zorunlu.");
+    }
+    if (!Number.isFinite(capacity) || capacity < 1) {
+        return showToast("Kontenjan en az 1 olmalı.");
+    }
+    if (participants < 0 || participants > capacity) {
+        return showToast("Katılımcı sayısı kontenjandan fazla olamaz.");
+    }
+    if (!id && new Date(eventDate) < new Date()) {
+        return showToast("Geçmiş bir tarih seçemezsin.");
+    }
+
+    const catObj = categoriesCache.find(c => c.categoryId === categoryId);
+    const rawImg = document.getElementById("eventImageUrl").value.trim();
+    const imageUrl = rawImg || getDefaultImage(catObj?.categoryName);
+
+    const payload = {
+        eventId: id ? Number(id) : 0,
+        title,
+        categoryId,
+        location,
+        eventDate,
+        capacity,
+        currentParticipants: participants,
+        imageUrl,
+        description
+    };
+
+    const res = await fetch(id ? `/api/Events/${id}` : "/api/Events", {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+        bootstrap.Modal.getInstance(document.getElementById("eventModal")).hide();
+        addNotification(id ? `Güncellendi: ${payload.title}` : `Yeni etkinlik: ${payload.title}`);
+        showToast("Kaydedildi!");
+        await loadEvents();
+    } else {
+        showToast("Kayıt sırasında hata oluştu.");
+            }
+        }
+
+        async function deleteEvent(id) {
+            if (!confirm("Silmek istediğine emin misin?")) return;
+            const res = await fetch(`/api/Events/${id}`, { method: "DELETE" });
+            if (res.ok) {
+                delete tickets[id];
+                favorites = favorites.filter(x => x !== id);
+                addNotification("Bir etkinlik silindi.");
+                saveLocalState();
+                showToast("Silindi.");
+                await loadEvents();
+            }
+        }
+
+        async function joinEvent(id) {
+            const ev = eventsCache.find(x => x.eventId === id), res = await fetch(`/api/Events/${id}/join`, { method: "POST" });
+            if (res.ok) {
+                if (!tickets[id]) tickets[id] = { code: "BIRAN-" + id + "-" + Math.random().toString(36).substring(2, 7).toUpperCase() };
+                addNotification(`Bilet oluşturuldu: ${ev ? ev.title : id}`);
+                saveLocalState();
+                showToast("Katılım onaylandı ve QR biletin hazır!");
+                await loadEvents();
+            }
+        }
+
+        async function leaveEvent(id) {
+            const res = await fetch(`/api/Events/${id}/leave`, { method: "POST" });
+            if (res.ok) {
+                delete tickets[id];
+                addNotification("Katılım iptal edildi.");
+                saveLocalState();
+                showToast("İptal edildi.");
+                await loadEvents();
+            }
+        }
+
+        updateBadges();
+        loadCategories();
+        loadEvents();
+    </script>
+</body>
+</html>
